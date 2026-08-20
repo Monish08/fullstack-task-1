@@ -1,0 +1,320 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* =========================
+   Navbar
+========================= */
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 18px max(24px, 8%);
+
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+nav > a {
+  color: white;
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+nav > div {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+nav > div a {
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+nav > div a:hover {
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* Hide the old separator */
+nav > div {
+  font-size: 0;
+}
+
+/* =========================
+   Main Layout
+========================= */
+
+main {
+  width: min(100% - 40px, 900px);
+  margin: 0 auto;
+  padding: 80px 0;
+}
+
+/* =========================
+   Hero
+========================= */
+
+.hero {
+  text-align: center;
+  padding: 40px 0 70px;
+}
+
+.hero h1 {
+  margin: 0;
+
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 1;
+  letter-spacing: -3px;
+  font-weight: 800;
+}
+
+.hero p {
+  max-width: 600px;
+  margin: 24px auto 0;
+
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* =========================
+   Posts Section
+========================= */
+
+.posts-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 20px;
+}
+
+.posts-header h2 {
+  margin: 0;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+/* =========================
+   Post List
+========================= */
+
+.post-list {
+  display: grid;
+  gap: 16px;
+
+  padding: 0;
+  margin: 0;
+
+  list-style: none;
+}
+
+.post-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  padding: 24px;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.post-card:hover {
+  transform: translateY(-4px);
+
+  border-color: #bfdbfe;
+
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.post-card a {
+  display: block;
+
+  color: var(--text);
+  text-decoration: none;
+
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.post-card a:hover {
+  color: var(--primary);
+}
+
+.post-card p {
+  margin: 10px 0 0;
+
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* =========================
+   Links
+========================= */
+
+a {
+  color: var(--primary);
+}
+
+/* =========================
+   Individual Post
+========================= */
+
+.post {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+
+  margin-bottom: 40px;
+
+  color: var(--muted);
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--primary);
+}
+
+.post h1 {
+  margin: 0;
+
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -2.5px;
+}
+
+.post-date {
+  margin-top: 16px;
+
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.post hr {
+  margin: 35px 0;
+
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.post-content {
+  color: #334155;
+  font-size: 18px;
+  line-height: 1.9;
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+  padding: 40px 20px;
+
+  text-align: center;
+
+  color: var(--muted);
+  font-size: 14px;
+
+  border-top: 1px solid var(--border);
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 640px) {
+  nav {
+    padding: 16px 20px;
+  }
+
+  nav > a {
+    font-size: 18px;
+  }
+
+  nav > div {
+    gap: 12px;
+  }
+
+  nav > div a {
+    font-size: 13px;
+  }
+
+  main {
+    width: min(100% - 28px, 900px);
+    padding: 50px 0;
+  }
+
+  .hero {
+    padding: 30px 0 50px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .post-card {
+    padding: 20px;
+  }
+
+  .post h1 {
+    letter-spacing: -1.8px;
+  }
+
+  .post-content {
+    font-size: 17px;
+  }
+}
